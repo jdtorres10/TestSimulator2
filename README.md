@@ -16,11 +16,11 @@ A bilingual (English / Spanish) practice simulator for the **2025 USCIS citizens
 - **End / Home anytime** — every question has an End-and-see-results button and a Home button (both confirm first).
 - **Built for Spanish speakers** — the primary audience. In **Spanish mode**, every question, option, and answer shows its **English translation underneath**. English mode shows English only.
 - **Resumable** — an unfinished exam is saved on the device (localStorage) for up to 1 week.
-- **State-aware** — **Virginia (11), North Carolina (14), Maryland (8)** — full congressional-district data. The user picks their state, enters a **ZIP code** (suggests a district), then confirms/overrides via the picker. *(D.C. is out of scope.)*
+- **State-aware** — **Maryland (8), New Mexico (3), North Carolina (14), Pennsylvania (17), Texas (38), Virginia (11)** — full congressional-district data. The user picks their state, enters a **ZIP code** (suggests a district), then confirms/overrides via the picker. *(D.C. is out of scope.)*
 
 ## ZIP → district data
 
-`data/zip_districts.json` is built from the **U.S. Census Bureau 119th-Congress CD → 2020 ZCTA relationship file** (`tab20_cd11920_zcta520_natl.txt`), which matches the representatives elected in 2024 (serving through Jan 2027). Coverage: VA 907 ZIPs, NC 853, MD 478. For ZIPs that straddle two districts, the district with the **largest land-area overlap** is chosen, and the app always lets the user **confirm or override**. Rebuild from the next relationship file after redistricting. (Regenerate via `scratchpad/build_zips.py`.)
+`data/zip_districts.json` is built from the **U.S. Census Bureau 119th-Congress CD → 2020 ZCTA relationship file** (`tab20_cd11920_zcta520_natl.txt`), which matches the representatives elected in 2024 (serving through Jan 2027). Coverage: VA 907 ZIPs, NC 853, MD 478, PA 1,833, NM 379, TX 1,992. For ZIPs that straddle two districts, the district with the **largest land-area overlap** is chosen, and the app always lets the user **confirm or override**. Rebuild from the next relationship file after redistricting. (Regenerate via `scratchpad/build_zips.py`.)
 
 ## Project layout
 
@@ -34,8 +34,8 @@ TestSimulator2/
 ├── data/
 │   ├── questions.json              128 questions: verbatim stems + acceptable-answer lists
 │   ├── current_officeholders.json  President, VP, Speaker, Chief Justice
-│   ├── state_local_lookup.json     Senators, governor, capital, VA/NC/MD reps by district
-│   └── zip_districts.json          ZIP→district suggestions (empty until sourced)
+│   ├── state_local_lookup.json     Senators, governor, capital, reps by district (6 states)
+│   └── zip_districts.json          ZIP→district suggestions (Census 119th-Congress file)
 └── planning/session_recap.md       The design decisions this build implements
 ```
 
@@ -63,7 +63,7 @@ No Actions, no bundler — GitHub Pages serves the files as-is over http, so `fe
 Two files hold answers that **change with elections** — revisit them after the **November 2026** elections:
 
 - `data/current_officeholders.json` — nationwide offices (President, VP, Speaker, Chief Justice).
-- `data/state_local_lookup.json` — senators, governor, capital, and Virginia's district representatives.
+- `data/state_local_lookup.json` — senators, governor, capital, and district representatives for all six states.
 
 Each has a `_notes` / `last_verified` field. Update the values and the date; no code changes needed.
 
