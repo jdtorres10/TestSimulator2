@@ -80,13 +80,15 @@ window.FlashApp = (function () {
     if (spk) topRow.appendChild(spk);
     card.appendChild(topRow);
 
+    // Spanish translation line only in Spanish mode; English mode shows English only.
+    var showEs = C.prefs.lang === "es";
     if (!flipped) {
       card.appendChild(C.el("div", "flash-en", q.q.en));
-      card.appendChild(C.el("div", "flash-es", q.q.es));
+      if (showEs) card.appendChild(C.el("div", "flash-es", q.q.es));
     } else {
       var pairs = answerPairs(q);
       card.appendChild(C.el("div", "flash-en", joinLang(pairs, "en")));
-      card.appendChild(C.el("div", "flash-es", joinLang(pairs, "es")));
+      if (showEs) card.appendChild(C.el("div", "flash-es", joinLang(pairs, "es")));
     }
     card.appendChild(C.el("div", "flash-flip-hint", flipped ? C.t("tapFlipBack") : C.t("tapToFlip")));
     container.appendChild(card);
