@@ -1,5 +1,5 @@
 {
-  "_notes": "Covers Q23 (a U.S. senator), Q29 (U.S. representative), Q61 (governor), Q62 (state capital). Scope: Virginia, North Carolina, Maryland (D.C. dropped from scope). All three states now have full district-level representative data. Flow: ask test-taker's state first, then zip code; zip-to-district mapping is not perfectly 1:1 (some zips straddle two districts), so the app needs a zip-to-district reference table plus a fallback for ambiguous zips. Test-takers from states outside VA/NC/MD are blocked from state-specific questions for now. Last verified: Sept 4, 2026.",
+  "_notes": "Covers Q23 (a U.S. senator), Q29 (U.S. representative), Q61 (governor), Q62 (state capital). Scope: Virginia, North Carolina, Maryland, Pennsylvania, New Mexico, Texas (D.C. dropped from scope). All six states have full district-level representative data. Flow: ask test-taker's state first, then zip code; zip-to-district mapping is not perfectly 1:1 (some zips straddle two districts), so the app needs a zip-to-district reference table plus a fallback for ambiguous zips. Test-takers from other states are blocked from state-specific questions for now. Sources for the Dec 3, 2026 update: House Clerk MemberData.xml (published Nov 30, 2026), senate.gov senators list, National Governors Association current governors list. VA/NC/MD representatives re-checked against the Clerk list Dec 3, 2026 (no changes). These are the officeholders serving NOW. Winners of the Nov 3, 2026 election take office Jan 3, 2027 (Congress) and on each state's January inauguration date (governors): update then. Representative names for PA/NM/TX are as listed in the House directory. Last verified: Dec 3, 2026.",
 
   "virginia": {
     "state_capital": { "en": "Richmond", "es": "Richmond" },
@@ -67,5 +67,99 @@
       "7": { "en": "Kweisi Mfume (Democrat)", "es": "Kweisi Mfume (demócrata)" },
       "8": { "en": "Jamie Raskin (Democrat)", "es": "Jamie Raskin (demócrata)" }
     }
+  },
+
+  "pennsylvania": {
+    "state_capital": { "en": "Harrisburg", "es": "Harrisburg" },
+    "governor": { "en": "Josh Shapiro (Democrat)", "es": "Josh Shapiro (demócrata)", "note": "Re-elected November 3, 2026; current term continues into his second term in January 2027." },
+    "us_senators": [
+      { "en": "John Fetterman (Democrat)", "es": "John Fetterman (demócrata)" },
+      { "en": "David McCormick (Republican)", "es": "David McCormick (republicano)" }
+    ],
+    "us_representatives_by_district": {
+      "1": { "en": "Brian Fitzpatrick (Republican)", "es": "Brian Fitzpatrick (republicano)" },
+      "2": { "en": "Brendan Boyle (Democrat)", "es": "Brendan Boyle (demócrata)" },
+      "3": { "en": "Dwight Evans (Democrat)", "es": "Dwight Evans (demócrata)" },
+      "4": { "en": "Madeleine Dean (Democrat)", "es": "Madeleine Dean (demócrata)" },
+      "5": { "en": "Mary Gay Scanlon (Democrat)", "es": "Mary Gay Scanlon (demócrata)" },
+      "6": { "en": "Chrissy Houlahan (Democrat)", "es": "Chrissy Houlahan (demócrata)" },
+      "7": { "en": "Ryan Mackenzie (Republican)", "es": "Ryan Mackenzie (republicano)" },
+      "8": { "en": "Robert Bresnahan (Republican)", "es": "Robert Bresnahan (republicano)" },
+      "9": { "en": "Daniel Meuser (Republican)", "es": "Daniel Meuser (republicano)" },
+      "10": { "en": "Scott Perry (Republican)", "es": "Scott Perry (republicano)" },
+      "11": { "en": "Lloyd Smucker (Republican)", "es": "Lloyd Smucker (republicano)" },
+      "12": { "en": "Summer Lee (Democrat)", "es": "Summer Lee (demócrata)" },
+      "13": { "en": "John Joyce (Republican)", "es": "John Joyce (republicano)" },
+      "14": { "en": "Guy Reschenthaler (Republican)", "es": "Guy Reschenthaler (republicano)" },
+      "15": { "en": "Glenn Thompson (Republican)", "es": "Glenn Thompson (republicano)" },
+      "16": { "en": "Mike Kelly (Republican)", "es": "Mike Kelly (republicano)" },
+      "17": { "en": "Christopher Deluzio (Democrat)", "es": "Christopher Deluzio (demócrata)" }
+    },
+    "district_lookup_note": "17 districts. ZIP-to-district uses the Census 119th-Congress relationship file (same method as VA/NC/MD). Pennsylvania's map is unchanged for 2026, so only names may change on January 3, 2027."
+  },
+
+  "new_mexico": {
+    "state_capital": { "en": "Santa Fe", "es": "Santa Fe" },
+    "governor": { "en": "Michelle Lujan Grisham (Democrat)", "es": "Michelle Lujan Grisham (demócrata)", "note": "Term ends January 1, 2027; Deb Haaland (Democrat) was elected November 3, 2026 and takes office then." },
+    "us_senators": [
+      { "en": "Martin Heinrich (Democrat)", "es": "Martin Heinrich (demócrata)" },
+      { "en": "Ben Ray Luján (Democrat)", "es": "Ben Ray Luján (demócrata)" }
+    ],
+    "us_representatives_by_district": {
+      "1": { "en": "Melanie Stansbury (Democrat)", "es": "Melanie Stansbury (demócrata)" },
+      "2": { "en": "Gabe Vasquez (Democrat)", "es": "Gabe Vasquez (demócrata)" },
+      "3": { "en": "Teresa Leger Fernandez (Democrat)", "es": "Teresa Leger Fernandez (demócrata)" }
+    },
+    "district_lookup_note": "3 districts. ZIP-to-district uses the Census 119th-Congress relationship file (same method as VA/NC/MD). New Mexico's map is unchanged for 2026."
+  },
+
+  "texas": {
+    "state_capital": { "en": "Austin", "es": "Austin" },
+    "governor": { "en": "Greg Abbott (Republican)", "es": "Greg Abbott (republicano)", "note": "Term ends in January 2027; Gina Hinojosa (Democrat) was elected November 3, 2026 and takes office at the January 2027 inauguration." },
+    "us_senators": [
+      { "en": "John Cornyn (Republican)", "es": "John Cornyn (republicano)" },
+      { "en": "Ted Cruz (Republican)", "es": "Ted Cruz (republicano)" }
+    ],
+    "us_representatives_by_district": {
+      "1": { "en": "Nathaniel Moran (Republican)", "es": "Nathaniel Moran (republicano)" },
+      "2": { "en": "Dan Crenshaw (Republican)", "es": "Dan Crenshaw (republicano)" },
+      "3": { "en": "Keith Self (Republican)", "es": "Keith Self (republicano)" },
+      "4": { "en": "Pat Fallon (Republican)", "es": "Pat Fallon (republicano)" },
+      "5": { "en": "Lance Gooden (Republican)", "es": "Lance Gooden (republicano)" },
+      "6": { "en": "Jake Ellzey (Republican)", "es": "Jake Ellzey (republicano)" },
+      "7": { "en": "Lizzie Fletcher (Democrat)", "es": "Lizzie Fletcher (demócrata)" },
+      "8": { "en": "Morgan Luttrell (Republican)", "es": "Morgan Luttrell (republicano)" },
+      "9": { "en": "Al Green (Democrat)", "es": "Al Green (demócrata)" },
+      "10": { "en": "Michael McCaul (Republican)", "es": "Michael McCaul (republicano)" },
+      "11": { "en": "August Pfluger (Republican)", "es": "August Pfluger (republicano)" },
+      "12": { "en": "Craig Goldman (Republican)", "es": "Craig Goldman (republicano)" },
+      "13": { "en": "Ronny Jackson (Republican)", "es": "Ronny Jackson (republicano)" },
+      "14": { "en": "Randy Weber (Republican)", "es": "Randy Weber (republicano)" },
+      "15": { "en": "Monica De La Cruz (Republican)", "es": "Monica De La Cruz (republicana)" },
+      "16": { "en": "Veronica Escobar (Democrat)", "es": "Veronica Escobar (demócrata)" },
+      "17": { "en": "Pete Sessions (Republican)", "es": "Pete Sessions (republicano)" },
+      "18": { "en": "Christian Menefee (Democrat)", "es": "Christian Menefee (demócrata)" },
+      "19": { "en": "Jodey Arrington (Republican)", "es": "Jodey Arrington (republicano)" },
+      "20": { "en": "Joaquin Castro (Democrat)", "es": "Joaquin Castro (demócrata)" },
+      "21": { "en": "Chip Roy (Republican)", "es": "Chip Roy (republicano)" },
+      "22": { "en": "Troy Nehls (Republican)", "es": "Troy Nehls (republicano)" },
+      "23": { "en": "No representative right now (seat vacant since April 14, 2026)", "es": "Sin representante por ahora (escaño vacante desde el 14 de abril de 2026)", "vacant": true, "note": "Tony Gonzales (Republican) resigned April 14, 2026. Seat stays vacant until the 120th Congress is sworn in on January 3, 2027 (House Clerk member list, Nov 30, 2026)." },
+      "24": { "en": "Beth Van Duyne (Republican)", "es": "Beth Van Duyne (republicana)" },
+      "25": { "en": "Roger Williams (Republican)", "es": "Roger Williams (republicano)" },
+      "26": { "en": "Brandon Gill (Republican)", "es": "Brandon Gill (republicano)" },
+      "27": { "en": "Michael Cloud (Republican)", "es": "Michael Cloud (republicano)" },
+      "28": { "en": "Henry Cuellar (Democrat)", "es": "Henry Cuellar (demócrata)" },
+      "29": { "en": "Sylvia Garcia (Democrat)", "es": "Sylvia Garcia (demócrata)" },
+      "30": { "en": "Jasmine Crockett (Democrat)", "es": "Jasmine Crockett (demócrata)" },
+      "31": { "en": "John Carter (Republican)", "es": "John Carter (republicano)" },
+      "32": { "en": "Julie Johnson (Democrat)", "es": "Julie Johnson (demócrata)" },
+      "33": { "en": "Marc Veasey (Democrat)", "es": "Marc Veasey (demócrata)" },
+      "34": { "en": "Vicente Gonzalez (Democrat)", "es": "Vicente Gonzalez (demócrata)" },
+      "35": { "en": "Greg Casar (Democrat)", "es": "Greg Casar (demócrata)" },
+      "36": { "en": "Brian Babin (Republican)", "es": "Brian Babin (republicano)" },
+      "37": { "en": "Lloyd Doggett (Democrat)", "es": "Lloyd Doggett (demócrata)" },
+      "38": { "en": "Wesley Hunt (Republican)", "es": "Wesley Hunt (republicano)" }
+    },
+    "district_lookup_note": "38 districts. ZIP-to-district uses the Census 119th-Congress relationship file, which matches the representatives serving now. Texas redrew its map in August 2025 for the 2026 election, so on January 3, 2027 both the names AND the ZIP-to-district table must be rebuilt from the new map. District 23 is vacant until then."
   }
 }

@@ -5,9 +5,12 @@ window.CIV = (function () {
 
   var LS = { prefs: "civics_prefs", session: "civics_session", missed: "civics_missed", soundHint: "civics_soundhint", tab: "civics_tab" };
   var STATES = [
-    { key: "virginia", label: "Virginia", districts: 11 },
+    { key: "maryland", label: "Maryland", districts: 8 },
+    { key: "new_mexico", label: "New Mexico", districts: 3 },
     { key: "north_carolina", label: "North Carolina", districts: 14 },
-    { key: "maryland", label: "Maryland", districts: 8 }
+    { key: "pennsylvania", label: "Pennsylvania", districts: 17 },
+    { key: "texas", label: "Texas", districts: 38 },
+    { key: "virginia", label: "Virginia", districts: 11 }
   ];
   var NAME_POOLS = {
     president: ["Joe Biden", "Barack Obama", "George W. Bush", "Kamala Harris"],
@@ -15,7 +18,7 @@ window.CIV = (function () {
     speaker: ["Nancy Pelosi", "Hakeem Jeffries", "Kevin McCarthy", "Paul Ryan"],
     chief_justice: ["Clarence Thomas", "Sonia Sotomayor", "Samuel Alito", "Neil Gorsuch"]
   };
-  var CAPITAL_EXTRA = ["Charlotte", "Baltimore", "Norfolk", "Arlington", "Columbia", "Wilmington"];
+  var CAPITAL_EXTRA = ["Charlotte", "Baltimore", "Norfolk", "Arlington", "Columbia", "Wilmington", "Philadelphia", "Albuquerque", "Houston"];
   var GOVERNOR_EXTRA = ["Glenn Youngkin (Republican)", "Larry Hogan (Republican)", "Ralph Northam (Democrat)", "Pat McCrory (Republican)"];
 
   var prefs = { lang: "en", state: "virginia", zip: "", district: null };
@@ -239,7 +242,7 @@ window.CIV = (function () {
       prefs.district = (saved.district == null || saved.district === "") ? null : parseInt(saved.district, 10);
       if (prefs.district !== prefs.district) prefs.district = null;
     }
-    if (["virginia", "north_carolina", "maryland"].indexOf(prefs.state) === -1) prefs.state = "virginia";
+    if (!STATES.some(function (s) { return s.key === prefs.state; })) prefs.state = "virginia";
     if (!prefs.lang) prefs.lang = "en";
     if (TTS) { voicesReady = window.speechSynthesis.getVoices().length > 0; window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); if (!voicesReady) { voicesReady = true; emit(); } }; }
     Promise.all([
